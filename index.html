@@ -181,6 +181,87 @@
       }
     }
 
+    .contact.contact--compact {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding-inline: max(22px, calc((100% - 1040px) / 2));
+    }
+
+    #contact .contact-follow {
+      grid-column: auto;
+      gap: 10px;
+    }
+
+    #contact .contact-follow p { max-width: none; }
+
+    #contact .contact-social {
+      gap: clamp(10px, 4vw, 18px);
+      margin-top: 16px;
+    }
+
+    #contact .contact-social a {
+      width: clamp(46px, 4.18vw, 64px);
+      height: clamp(46px, 4.18vw, 64px);
+    }
+
+    #contact .contact-social svg {
+      width: 33px;
+      height: 33px;
+    }
+
+    @media (max-width: 1100px) {
+      #contact .contact-social a {
+        width: clamp(55px, 17vw, 59.4px);
+        height: clamp(55px, 17vw, 59.4px);
+      }
+    }
+
+    .stay-dialog {
+      position: fixed;
+      inset: var(--stay-top, 84px) var(--side) auto auto;
+      width: min(460px, calc(100% - 2 * var(--side)));
+      max-width: none;
+      max-height: calc(100dvh - var(--stay-top, 84px) - 16px);
+      margin: 0;
+      padding: 20px clamp(16px, 4vw, 28px);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 16px;
+      background: #142b3b;
+      color: #fff;
+      overflow: auto;
+      overscroll-behavior: contain;
+      box-shadow: 0 12px 36px rgba(0,0,0,0.25);
+    }
+
+    html:has(.stay-dialog[open]) { overflow: hidden; }
+    .stay-dialog::backdrop { background: rgba(0,0,0,0.25); }
+    .stay-dialog .contact-info { padding: 0; }
+    .stay-dialog .contact-heading { padding-inline: 44px; }
+
+    .stay-dialog-close {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      z-index: 1;
+      width: 44px;
+      height: 44px;
+      border: 0;
+      border-radius: 50%;
+      background: transparent;
+      color: inherit;
+      font-size: 26px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 860px) {
+      .stay-dialog {
+        inset: auto 0 0;
+        width: 100%;
+        max-height: 90dvh;
+        border-radius: 16px 16px 0 0;
+        padding-bottom: max(20px, env(safe-area-inset-bottom));
+      }
+    }
+
     #contact:target + .next-destination {
       display: none;
     }
@@ -201,7 +282,7 @@
     <a href="story.html">Our Story</a>
     <a href="find-us.html">Find Us</a>
 </nav>
-    <a class="nav-wa" href="#stay">Reserve your stay <span class="nv-arrow" aria-hidden="true">&rarr;</span></a>
+    <a class="nav-wa" href="#stay">Reserve your stay <span class="nv-arrow" aria-hidden="true">&searr;</span></a>
     <a class="nav-mobile-reserve" href="#stay">Reserve your stay <span class="nv-arrow" aria-hidden="true">&rarr;</span></a>
 <div class="booking-links">
     <button type="button" class="airbnb-nav-btn" id="airbnb-open" aria-label="Choose an Airbnb cottage">
@@ -585,6 +666,32 @@
       </div>
     </div>
 
+    <div class="contact-follow">
+      <h3>Follow Us</h3>
+      <p>Farm life, beautiful moments and little stories from Aji Fruit Farm.</p>
+
+      <div class="contact-social">
+        <a href="https://www.facebook.com/ajifruitfarm/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073C24 5.446 18.627.073 12 .073S0 5.446 0 12.073c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
+        </a>
+
+        <a href="https://www.instagram.com/ajifruitfarm/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06L12 2.16zm0 3.678a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 2a4.162 4.162 0 1 1 0 8.324 4.162 4.162 0 0 1 0-8.324zm7.846-2.243a1.44 1.44 0 1 0-2.88 0 1.44 1.44 0 0 0 2.88 0z"/></svg>
+        </a>
+
+        <a href="https://www.tiktok.com/@ajifruitfarm" target="_blank" rel="noopener" aria-label="TikTok">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.55v13.67a2.9 2.9 0 0 1-2.9 2.9 2.9 2.9 0 1 1 2.9-2.9V12.1a6.45 6.45 0 1 0 3.55 5.75V10.9a8.36 8.36 0 0 0 4.89 1.57V8.92a4.85 4.85 0 0 1-1.12-.13z"/></svg>
+        </a>
+
+        <a href="https://www.youtube.com/@ajifruitfarm" target="_blank" rel="noopener" aria-label="YouTube">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <dialog class="stay-dialog contact--compact" id="stay-dialog" aria-labelledby="stay">
+    <button class="stay-dialog-close" type="button" aria-label="Close booking form" autofocus>&times;</button>
     <div class="contact-info">
       <h3 class="contact-heading" id="stay">Come stay with us.</h3>
 
@@ -635,30 +742,7 @@
         <p class="dp-note">Aji replies within a day · questions welcome</p>
       </div>
     </div>
-
-    <div class="contact-follow">
-      <h3>Follow Us</h3>
-      <p>Farm life, beautiful moments and little stories from Aji Fruit Farm.</p>
-
-      <div class="contact-social">
-        <a href="https://www.facebook.com/ajifruitfarm/" target="_blank" rel="noopener" aria-label="Facebook">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.073C24 5.446 18.627.073 12 .073S0 5.446 0 12.073c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/></svg>
-        </a>
-
-        <a href="https://www.instagram.com/ajifruitfarm/" target="_blank" rel="noopener" aria-label="Instagram">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.203 0 3.585.016 4.85.071 1.17.055 1.805.249 2.227.415.562.217.96.477 1.382.896.419.42.679.819.896 1.381.164.422.36 1.057.413 2.227.057 1.266.07 1.646.07 4.85s-.015 3.585-.074 4.85c-.061 1.17-.256 1.805-.421 2.227-.224.562-.479.96-.899 1.382-.419.419-.824.679-1.38.896-.42.164-1.065.36-2.235.413-1.274.057-1.649.07-4.859.07-3.211 0-3.586-.015-4.859-.074-1.171-.061-1.816-.256-2.236-.421-.569-.224-.96-.479-1.379-.899-.421-.419-.69-.824-.9-1.38-.165-.42-.359-1.065-.42-2.235-.045-1.26-.061-1.649-.061-4.844 0-3.196.016-3.586.061-4.861.061-1.17.255-1.814.42-2.234.21-.57.479-.96.9-1.381.419-.419.81-.689 1.379-.898.42-.166 1.051-.361 2.221-.421 1.275-.045 1.65-.06 4.859-.06L12 2.16zm0 3.678a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zm0 2a4.162 4.162 0 1 1 0 8.324 4.162 4.162 0 0 1 0-8.324zm7.846-2.243a1.44 1.44 0 1 0-2.88 0 1.44 1.44 0 0 0 2.88 0z"/></svg>
-        </a>
-
-        <a href="https://www.tiktok.com/@ajifruitfarm" target="_blank" rel="noopener" aria-label="TikTok">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.55v13.67a2.9 2.9 0 0 1-2.9 2.9 2.9 2.9 0 1 1 2.9-2.9V12.1a6.45 6.45 0 1 0 3.55 5.75V10.9a8.36 8.36 0 0 0 4.89 1.57V8.92a4.85 4.85 0 0 1-1.12-.13z"/></svg>
-        </a>
-
-        <a href="https://www.youtube.com/@ajifruitfarm" target="_blank" rel="noopener" aria-label="YouTube">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-        </a>
-      </div>
-    </div>
-  </section>
+  </dialog>
 
   <section class="next-destination" id="next-destination">
     <div class="next-destination__cards">
@@ -774,6 +858,86 @@
 </div>
 <!-- END AGODA DROPDOWN -->
 <script src="script.js?v=17"></script>
+<script>
+  (() => {
+    const dialog = document.getElementById('stay-dialog');
+    const desktopReserve = document.querySelector('.nav-wa');
+    let trigger;
+
+    function positionDialog() {
+      const bottom = desktopReserve.getBoundingClientRect().bottom;
+      dialog.style.setProperty('--stay-top', Math.max(16, bottom + 10) + 'px');
+    }
+
+    function openDialog(link) {
+      if (dialog.open) return;
+      trigger = link;
+      positionDialog();
+      dialog.showModal();
+    }
+
+    document.querySelectorAll('a[href="#stay"]').forEach(link => {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.setAttribute('aria-controls', dialog.id);
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        openDialog(link);
+      });
+    });
+
+    let pressedOutside = false;
+    function isOutside(event) {
+      const bounds = dialog.getBoundingClientRect();
+      return event.clientX < bounds.left || event.clientX > bounds.right ||
+        event.clientY < bounds.top || event.clientY > bounds.bottom;
+    }
+
+    dialog.addEventListener('pointerdown', event => {
+      pressedOutside = event.target === dialog && isOutside(event);
+    });
+    dialog.addEventListener('click', event => {
+      if (pressedOutside && event.target === dialog && isOutside(event)) dialog.close();
+      pressedOutside = false;
+    });
+    dialog.querySelector('.stay-dialog-close').addEventListener('click', () => dialog.close());
+    dialog.addEventListener('close', () => {
+      if (location.hash === '#stay') history.replaceState(history.state, '', location.pathname + location.search);
+      if (trigger?.matches('.nav-overlay-cta')) {
+        document.querySelector('.nav-burger').focus({ preventScroll: true });
+      }
+      trigger = null;
+    });
+
+    window.addEventListener('resize', () => {
+      if (dialog.open) positionDialog();
+    });
+    function openFromHash() {
+      if (location.hash === '#stay') openDialog();
+    }
+    window.addEventListener('hashchange', openFromHash);
+    openFromHash();
+
+    for (const platform of ['airbnb', 'booking', 'agoda']) {
+      const button = document.getElementById(platform + '-open');
+      const menu = document.getElementById(platform + '-dropdown');
+      const close = document.getElementById(platform + '-close');
+      let timer;
+
+      for (const area of [button, menu]) {
+        area.addEventListener('pointerenter', () => clearTimeout(timer));
+        area.addEventListener('pointerleave', event => {
+          clearTimeout(timer);
+          if (event.pointerType !== 'mouse' || menu.hidden) return;
+          timer = setTimeout(() => {
+            if (!menu.hidden && !menu.contains(document.activeElement)) close.click();
+          }, 350);
+        });
+      }
+      close.addEventListener('click', () => clearTimeout(timer));
+    }
+  })();
+</script>
 </body>
 </html>
 
