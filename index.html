@@ -166,6 +166,21 @@
   <script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c372317ae5d843ea82d99105d010a931"}'></script>
   <!-- End Cloudflare Web Analytics -->
   <style>
+    @media (max-width: 860px) {
+      .nav-mobile-reserve {
+        width: 140px;
+        min-height: 41px;
+        padding-inline: 0;
+      }
+    }
+
+    @media (min-width: 861px) {
+      .nav.over-hero > .nav-wa {
+        align-self: flex-end;
+        margin-bottom: -8px;
+      }
+    }
+
     #contact:target + .next-destination {
       display: none;
     }
@@ -200,7 +215,6 @@
     <button type="button" class="agoda-nav-btn" id="agoda-open" aria-label="Choose an Agoda cottage">
     <img src="https://cdn6.agoda.net/images/kite-js/logo/agoda/color-default.svg" alt="Agoda" class="agoda-logo">
 </button>
-    <a class="booking-reserve" href="#stay">Reserve your stay <span class="nv-arrow" aria-hidden="true">&rarr;</span></a>
 </div>
     <button type="button" class="nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav-overlay">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
