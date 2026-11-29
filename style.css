@@ -4217,3 +4217,80 @@ object-fit: contain;
   .find-us-map,
   .find-us-details { grid-area: auto; }
 }
+
+/* Compact contact and social strip on Home and the main subpages. */
+.page-social--compact {
+  grid-template-columns: minmax(0, 42fr) minmax(0, 58fr);
+  align-items: stretch;
+  gap: 0;
+  padding: 24px 3%;
+}
+
+.page-social--compact > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  padding-inline: 12px;
+  text-align: center;
+}
+
+.page-social--compact > div + div {
+  border-inline-start: 1px solid rgba(255, 255, 255, .22);
+}
+
+.page-social--compact :is(.book-cta, .contact-follow) h2 {
+  color: #fff;
+  font-size: clamp(1.35rem, 2vw, 1.8rem);
+  margin: 0 0 8px;
+}
+
+.page-social--compact :is(.book-cta, .contact-follow) p {
+  color: #d3dce3;
+  width: 100%;
+  max-width: none;
+  font-size: .875rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+.page-social--compact > .book-cta { min-height: 128px; }
+.page-social--compact .book-cta .btn-wa { margin-top: 8px; }
+.page-social--compact .contact-follow { gap: 8px; }
+
+.page-social--compact .contact-follow .contact-social {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 278px);
+  gap: clamp(4px, .7vw, 12px);
+}
+
+@media (min-width: 861px) {
+  .page-social--compact .contact-follow .contact-social {
+    width: min(100%, 278px, calc(23.5vw - 8px));
+  }
+}
+
+.page-social--compact .contact-social a {
+  justify-self: center;
+  width: 100%;
+  max-width: 60px;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+.page-social--compact .contact-social svg {
+  width: 58%;
+  height: 58%;
+}
+
+@media (max-width: 860px) {
+  .page-social--compact { grid-template-columns: minmax(0, 1fr); }
+  .page-social--compact > div + div {
+    border-inline-start: 0;
+    border-block-start: 1px solid rgba(255, 255, 255, .22);
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+}
