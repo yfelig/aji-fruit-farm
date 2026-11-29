@@ -578,18 +578,39 @@
         <span class="fact-line fact-line--light">Stay three nights or more — ask us about special rates</span>
         <h3 class="dp-heading">When are you traveling?</h3>
         <div class="date-picker">
-          <label class="dp-field">
-            <span class="dp-label">Arrival</span>
-            <input type="date" id="dp-arrival" />
+          <label class="dp-field dp-accommodation">
+            <span class="dp-label">Choose your stay</span>
+            <select id="dp-accommodation">
+              <option value="Any available cottage">Any available cottage</option>
+              <option value="Sunrise Cottage 1">Sunrise Cottage 1</option>
+              <option value="Sunrise Cottage 2">Sunrise Cottage 2</option>
+              <option value="Sunrise Cottage 3">Sunrise Cottage 3</option>
+              <option value="Sunrise Cottage 4">Sunrise Cottage 4</option>
+              <option value="Villa – Long Stay Retreat">Villa – Long Stay Retreat</option>
+            </select>
           </label>
+
+          <label class="dp-field">
+            <span class="dp-label">Check-in</span>
+            <input type="date" id="dp-arrival" required />
+          </label>
+
+          <label class="dp-field">
+            <span class="dp-label">Check-out</span>
+            <input type="date" id="dp-departure" required />
+          </label>
+
           <label class="dp-field">
             <span class="dp-label">Nights</span>
-            <input type="number" id="dp-nights" value="2" min="1" max="30" />
+            <input type="number" id="dp-nights" value="2" min="1" readonly />
           </label>
+
           <label class="dp-field">
             <span class="dp-label">Guests</span>
-            <input type="number" id="dp-guests" value="2" min="1" max="8" />
+            <input type="number" id="dp-guests" value="2" min="1" max="8" required />
           </label>
+
+          <p id="dp-stay-note" aria-live="polite"></p>
         </div>
 
         <a class="btn-wa dp-send" id="dp-send" href="https://wa.me/94705065061?text=Hi%20Aji%2C%20I%27d%20love%20to%20book%20a%20cottage.%20Could%20you%20tell%20me%20about%20availability%3F" target="_blank" rel="noopener">
