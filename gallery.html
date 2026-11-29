@@ -118,21 +118,22 @@
     }
 
    
-.gallery-item {
+.gallery-grid .gallery-item {
     position: relative;
     overflow: hidden;
     border: 0;
     padding: 0;
     background: transparent;
     cursor: pointer;
-    aspect-ratio: auto;
+    aspect-ratio: 4 / 3;
+    border-radius: 10px;
     display: block;
 }
 
-.gallery-item img {
+.gallery-grid .gallery-item img {
     width: 100%;
-    height: auto;
-    object-fit: contain;
+    height: 100%;
+    object-fit: cover;
     display: block;
     transition: transform 0.5s ease;
 }
@@ -1008,7 +1009,7 @@ item.style.order = category === 'all' ? Math.floor(Math.random() * 1000000) : ''
     const lightboxClose = document.querySelector('.gallery-lightbox-close');
 
     document.getElementById('gallery-grid').addEventListener('click', event => {
-      const photo = event.target.closest('.gallery-item img');
+      const photo = event.target.closest('.gallery-item')?.querySelector('img');
       if (!photo) return;
 
       lightboxImage.src = photo.src;
