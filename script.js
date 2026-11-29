@@ -534,45 +534,129 @@ document.addEventListener('keydown', (e) => {
   }, { passive: true });
 })();
 
-// ─── DATE-AWARE WHATSAPP PICKER ───────────────────────────────────
-// On the index contact section: turns three light inputs (arrival,
-// nights, guests) into a tailored WhatsApp message so Aji doesn't
-// have to ask "when?" before a conversation can start. Pure
-// client-side — the link's href is rebuilt on every input change.
-const dpArrival = document.getElementById('dp-arrival');
-const dpNights  = document.getElementById('dp-nights');
-const dpGuests  = document.getElementById('dp-guests');
-const dpSend    = document.getElementById('dp-send');
+// SMART WHATSAPP BOOKING SYSTEM
+(function () {
+  const stay = document.getElementById('dp-accommodation');
+  const arrival = document.getElementById('dp-arrival');
+  const departure = document.getElementById('dp-departure');
+  const nights = document.getElementById('dp-nights');
+  const guests = document.getElementById('dp-guests');
+  const send = document.getElementById('dp-send');
+  const note = document.getElementById('dp-stay-note');
 
-if (dpArrival && dpNights && dpGuests && dpSend) {
-  // Block past dates from the calendar picker
-  const today = new Date();
-  dpArrival.min = `${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,'0')}-${String(today.getDate()).padStart(2,'0')}`;
+  if (!stay || !arrival || !departure || !nights ||
+      !guests || !send || !note) return;
 
-  function buildMessage() {
-    const nights = Math.max(1, parseInt(dpNights.value, 10) || 1);
-    const guests = Math.max(1, parseInt(dpGuests.value, 10) || 1);
-    const nightWord = nights === 1 ? 'night' : 'nights';
-    const guestWord = guests === 1 ? 'guest' : 'guests';
-    let msg;
-    if (dpArrival.value) {
-      const d = new Date(dpArrival.value + 'T00:00');
-      const dateStr = d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-      msg = `Hi Aji, I'd love to book a cottage from ${dateStr} for ${nights} ${nightWord} (${guests} ${guestWord}). Are dates available?`;
-    } else {
-      msg = `Hi Aji, I'd love to book a cottage for ${guests} ${guestWord}. Could you tell me about availability?`;
-    }
-    return `https://wa.me/94705065061?text=${encodeURIComponent(msg)}`;
+  const settings = {
+    villaEnabled: true,
+    villaMinimumNights: 15
+  };
+
+  const villa = Array.from(stay.options).find(
+    option => option.value.startsWith('Villa')
+  );
+
+  if (villa) villa.disabled = !settings.villaEnabled;
+
+  function todayISO() {
+    const d = new Date();
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   }
 
-  function updateLink() { dpSend.href = buildMessage(); }
-  ['input', 'change'].forEach(ev => {
-    [dpArrival, dpNights, dpGuests].forEach(el => el.addEventListener(ev, updateLink));
+  function addDays(date, days) {
+    const d = new Date(date + 'T00:00:00Z');
+    d.setUTCDate(d.getUTCDate() + days);
+    return d.toISOString().slice(0, 10);
+  }
+
+  function formatDate(date) {
+    return new Date(date + 'T00:00:00Z').toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'UTC'
+    });
+  }
+
+  function updateBooking() {
+    const isVilla = stay.value.startsWith('Villa');
+    const minimum = isVilla ? settings.villaMinimumNights : 1;
+
+    arrival.min = todayISO();
+    departure.min = addDays(arrival.value || arrival.min, minimum);
+
+    note.textContent = isVilla
+      ? `Minimum stay: ${minimum} nights`
+      : '';
+
+    if (arrival.value && departure.value &&
+        departure.value < departure.min) {
+      departure.value = departure.min;
+    }
+
+    const total = arrival.value && departure.value
+      ? Math.round(
+          (Date.parse(departure.value) - Date.parse(arrival.value))
+          / 86400000
+        )
+      : 0;
+
+    nights.value = total > 0 ? total : '';
+
+    const valid = arrival.value &&
+      departure.value &&
+      arrival.checkValidity() &&
+      departure.checkValidity() &&
+      guests.checkValidity() &&
+      total >= minimum &&
+      (!isVilla || settings.villaEnabled);
+
+    if (!valid) {
+      send.removeAttribute('href');
+      send.setAttribute('aria-disabled', 'true');
+      return false;
+    }
+
+    const message = [
+      'Hi Aji! I would like to check availability at Aji Fruit Farm.',
+      '',
+      `Accommodation: ${stay.value}`,
+      `Check-in: ${formatDate(arrival.value)}`,
+      `Check-out: ${formatDate(departure.value)}`,
+      `Nights: ${total}`,
+      `Guests: ${guests.value}`,
+      '',
+      'Could you please confirm availability and rates?'
+    ].join('\n');
+
+    send.href = 'https://wa.me/94705065061?text=' +
+      encodeURIComponent(message);
+
+    send.removeAttribute('aria-disabled');
+    return true;
+  }
+
+  [stay, arrival, departure, guests].forEach(field => {
+    field.addEventListener('input', updateBooking);
+    field.addEventListener('change', updateBooking);
   });
-  // Final safety on click — guarantees the latest values are used
-  dpSend.addEventListener('click', updateLink);
-  updateLink();
-}
+
+  send.addEventListener('click', function (event) {
+    if (!updateBooking()) {
+      event.preventDefault();
+      note.textContent = 'Please select valid dates and guest details.';
+      if (!arrival.value || !arrival.checkValidity()) {
+        arrival.reportValidity();
+      } else if (!departure.value || !departure.checkValidity()) {
+        departure.reportValidity();
+      } else if (!guests.checkValidity()) {
+        guests.reportValidity();
+      }
+    }
+  });
+
+  updateBooking();
+})();
 
 // ─── MOBILE PAGE SWIPE ────────────────────────────────────────────
 // On phones, swipe horizontally between all four pages so the site
