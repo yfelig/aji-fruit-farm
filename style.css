@@ -3989,10 +3989,19 @@ object-fit: contain;
 
 /* Follow Us on the home page and above subpage footers */
 .page-social {
-  padding: 14px var(--side) 22px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 24px;
+  padding: 24px var(--side);
   background: #142b3b;
 }
 
+
+.page-social > :is(.book-cta, .book-picker) {
+  padding: 0;
+  background: transparent;
+}
 
 :is(.contact--compact, .page-social) .contact-follow {
   order: 4;
@@ -4123,5 +4132,21 @@ object-fit: contain;
   :is(.contact--compact, .page-social) .contact-social {
     flex-wrap: wrap;
     gap: 12px;
+  }
+}
+
+/* Keep the subpage booking and social links together on small screens. */
+.page-social .contact-follow {
+  padding: 0;
+  gap: 8px;
+}
+
+.page-social .contact-social {
+  margin-top: 6px;
+}
+
+@media (max-width: 700px) {
+  .page-social {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
