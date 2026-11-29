@@ -130,7 +130,7 @@ p + p { margin-top: 16px; }
 }
 .nav.over-hero {
   padding: 18px var(--side) 14px;
-  background: transparent;
+  background: linear-gradient(180deg, rgba(15, 26, 21, 0.72), rgba(15, 26, 21, 0.55));
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
   border-bottom-color: transparent;
@@ -189,15 +189,15 @@ p + p { margin-top: 16px; }
 
 .nav-links {
   display: flex;
-  gap: 48px;
+  gap: clamp(14px, 2.8vw, 40px);
 }
 
 .nav-links a {
     position: relative;
     font-size: 1.08rem;
     font-weight: 400;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    letter-spacing: 0.035em;
+    white-space: nowrap;
     color: var(--bg-dark);
     text-shadow: 0 1px 2px rgba(255, 255, 255, 0.35);
 }
@@ -407,7 +407,7 @@ p + p { margin-top: 16px; }
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.15) 30%, rgba(0,0,0,0.6) 100%),
+    linear-gradient(180deg, rgba(0,0,0,0.45) 0%, rgba(0,0,0,0.48) 30%, rgba(0,0,0,0.6) 100%),
     linear-gradient(45deg, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0) 50%);
 }
 
@@ -494,16 +494,13 @@ p + p { margin-top: 16px; }
 .nav-overlay-links a[aria-current="page"] { color: #d9a85a; }
 .nav-overlay-links a[aria-current="page"] .nv-num { color: rgba(217,168,90,0.85); }
 
-/* Stagger fade-in */
-.nav-overlay.open .nav-overlay-links a:nth-child(1) { opacity: 1; transform: none; transition-delay: 0.10s; }
-.nav-overlay.open .nav-overlay-links a:nth-child(2) { opacity: 1; transform: none; transition-delay: 0.18s; }
-.nav-overlay.open .nav-overlay-links a:nth-child(3) { opacity: 1; transform: none; transition-delay: 0.26s; }
-.nav-overlay.open .nav-overlay-links a:nth-child(4) { opacity: 1; transform: none; transition-delay: 0.34s; }
-.nav-overlay.open .nav-overlay-links a:nth-child(5) {
+/* Keep every navigation link visible when the menu opens. */
+.nav-overlay.open .nav-overlay-links a {
   opacity: 1;
   transform: none;
-  transition-delay: 0.42s;
+  transition-delay: 0.10s;
 }
+
 /* CTA — text style with gold hairline above */
 .nav-overlay-cta {
   position: absolute;
@@ -2497,6 +2494,7 @@ footer {
 /* RESPONSIVE */
 @media (max-width: 1024px) {
   :root { --side: 40px; --gap: 80px; }
+  .nav-links { gap: clamp(12px, 1.6vw, 18px); }
 }
 
 /* TABLET / SMALL LAPTOP */
@@ -2557,9 +2555,8 @@ footer {
   .hero-kicker { display: none; }
   .hero-h1-tail { display: none; }
   .hero-content h1 {
-    /* Cormorant 600 — has real presence, reads as bold-ish without
-       losing the editorial elegance of the serif. */
-    font-weight: 600;
+    /* Keep the headline lighter while retaining its size. */
+    font-weight: 400;
     font-size: clamp(2.1rem, 11vw, 4.4rem);
   }
   .hero-tagline {
@@ -3635,7 +3632,9 @@ object-fit: contain;
     transition: none;
   }
 }
-/* MOBILE - SHOW ALL SIX STORY PHOTOS */
+/* Give the story photo grid its full height before the title. */
+.story-title-break { display: none; }
+
 @media (max-width: 860px) {
   .split--hero {
     height: auto !important;
@@ -3649,9 +3648,15 @@ object-fit: contain;
     overflow: visible;
   }
 
+  .split--hero .split-image:has(.story-photo-gallery) {
+    aspect-ratio: auto;
+  }
+
   .split--hero .story-photo-gallery {
     height: auto;
   }
+
+  .story-title-break { display: initial; }
 }
 
 /* =========================================
