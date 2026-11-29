@@ -3778,7 +3778,7 @@ object-fit: contain;
 
 .contact.contact--compact {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.25fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) minmax(0, 1fr);
   width: 100%;
   max-width: none;
   margin: 40px 0 0;
@@ -3804,7 +3804,7 @@ object-fit: contain;
   background: rgba(255,255,255,0.22);
 }
 
-/* Four balanced columns */
+/* Contact, booking and social columns */
 
 .contact--compact > div {
   min-width: 0;
@@ -3872,32 +3872,10 @@ object-fit: contain;
   text-align: center;
 }
 
-/* Column 2 - Google Map */
-
-.contact--compact .contact-map {
-  order: 2;
-  width: 100%;
-  height: auto;
-  min-height: 280px;
-  border-radius: 5px;
-  overflow: visible;
-}
-
-.contact--compact .contact-map iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  display: block;
-  border-radius: 5px;
-  filter: saturate(0.65) brightness(0.92);
-}
-
-/* Column 3 - Stay and booking */
+/* Column 2 - Stay and booking */
 
 .contact--compact .contact-info {
-  order: 3;
+  order: 2;
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
@@ -4126,11 +4104,6 @@ object-fit: contain;
     height: 1px;
   }
 
-  .contact--compact .contact-map {
-    height: 240px;
-    min-height: 240px;
-  }
-
   .contact--compact .contact-brand h2 {
     font-size: 1.8rem;
   }
@@ -4178,4 +4151,87 @@ object-fit: contain;
   .page-social {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+@media (min-width: 701px) and (max-width: 1100px) {
+  .contact--compact .contact-follow { grid-column: 1 / -1; }
+}
+
+/* Standalone Find Us page and the Home contact links */
+.contact-actions,
+.find-us-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+}
+
+.contact-actions {
+  justify-content: center;
+}
+
+.contact-actions a,
+.find-us-actions > a:not(.find-us-directions) {
+  padding: 8px 0;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.find-us-page {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 108px var(--side) 36px;
+}
+
+.find-us-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, 4vw, 48px);
+}
+
+.find-us-map { grid-area: 1 / 1; }
+.find-us-details { grid-area: 1 / 2; }
+
+.find-us-map iframe {
+  display: block;
+  width: 100%;
+  height: clamp(260px, 30vw, 360px);
+  border: 0;
+  border-radius: 8px;
+}
+
+.find-us-details h2 {
+  font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+  margin-bottom: 6px;
+}
+
+.find-us-details address,
+.find-us-details li {
+  line-height: 1.6;
+}
+
+.find-us-details ul {
+  padding-left: 1.25em;
+}
+
+.find-us-actions {
+  margin: 12px 0 18px;
+}
+
+.find-us-directions {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  background: var(--bg-dark);
+  color: #fff;
+}
+
+@media (max-width: 700px) {
+  .find-us-page { padding-top: 86px; }
+  .find-us-grid { grid-template-columns: minmax(0, 1fr); }
+  .find-us-map,
+  .find-us-details { grid-area: auto; }
 }
