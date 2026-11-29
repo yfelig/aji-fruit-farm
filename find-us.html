@@ -11,23 +11,44 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
-    .find-us-layout .find-us-grid {
-      grid-template-columns: minmax(0, 1fr);
-      border-block: 1px solid var(--border);
+    .find-us-layout .find-us-title {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
     }
 
-    .find-us-layout :is(.find-us-map, .find-us-details) {
-      grid-area: auto;
-      padding-block: 16px;
+    .find-us-layout .find-us-grid { grid-template-columns: minmax(0, 1fr); }
+    .find-us-layout .find-us-map { grid-area: auto; }
+    .find-us-layout .find-us-reserved { display: none; }
+
+    .find-us-layout .page-social h2 {
+      color: #fff;
+      font-size: clamp(1.35rem, 2vw, 1.8rem);
+      margin-bottom: 8px;
     }
 
-    .find-us-layout .find-us-map address {
-      margin-top: 14px;
+    .find-us-layout .find-us-info {
+      min-width: 0;
+      color: #d3dce3;
+      text-align: center;
+      font-size: .875rem;
       line-height: 1.6;
     }
 
-    .find-us-layout .find-us-reserved {
-      display: none;
+    .find-us-layout .find-us-info p,
+    .find-us-layout .find-us-info address {
+      font: inherit;
+      color: inherit;
+    }
+
+    .find-us-layout .find-us-info a {
+      display: inline-block;
+      margin-top: 8px;
+      text-decoration: underline;
+      text-underline-offset: 3px;
     }
 
     @media (min-width: 861px) {
@@ -40,42 +61,45 @@
       .find-us-layout .find-us-page {
         flex: 1;
         width: 100%;
-        max-width: 1320px;
+        max-width: none;
+        padding-inline: 3%;
       }
 
-      .find-us-layout .find-us-grid {
-        grid-template-columns: minmax(270px, 1.55fr) repeat(3, minmax(0, 1fr));
+      .find-us-layout :is(.find-us-grid, .page-social) {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
         align-items: stretch;
         gap: 0;
       }
 
-      .find-us-layout .find-us-grid > * {
-        min-width: 0;
-        padding: 22px clamp(14px, 2vw, 28px);
-      }
+      .find-us-layout .page-social { padding-inline: 3%; }
 
-      .find-us-layout .find-us-grid > :first-child {
-        padding-left: 0;
+      .find-us-layout :is(.find-us-grid, .page-social) > * {
+        min-width: 0;
+        padding-inline: clamp(12px, 2vw, 28px);
       }
 
       .find-us-layout .find-us-grid > * + * {
         border-inline-start: 1px solid var(--border);
       }
 
-      .find-us-layout .find-us-reserved {
-        display: block;
+      .find-us-layout .page-social > * + * {
+        border-inline-start: 1px solid rgba(255, 255, 255, .22);
       }
 
-      .find-us-layout .find-us-map iframe {
-        height: clamp(230px, 23vw, 300px);
-      }
+      .find-us-layout .find-us-grid > :first-child { padding-left: 0; }
+      .find-us-layout .find-us-reserved { display: block; }
+      .find-us-layout .find-us-map iframe { height: clamp(230px, 23vw, 300px); }
+    }
+
+    @media (max-width: 860px) {
+      .find-us-layout .page-social { grid-template-columns: minmax(0, 1fr); }
     }
   </style>
 </head>
 <body class="subpage find-us-layout">
   <!-- NAV -->
   <header class="nav scrolled at-top">
-    <a href="index.html" class="nav-logo">Aji Fruit Farm</a>
+    <a href="index.html" class="nav-logo">Find Us</a>
    
 <nav class="nav-links">
   <a href="index.html">Home</a>
@@ -124,7 +148,7 @@
   </div>
 
   <main class="find-us-page">
-    <h1>Find Us</h1>
+    <h1 class="find-us-title">Find Us</h1>
     <div class="find-us-grid">
       <div class="find-us-map">
         <iframe
@@ -135,25 +159,8 @@
           allowfullscreen
           title="Aji Fruit Farm location">
         </iframe>
-        <address>
-          147, Lake Side Avenue,<br>
-          Pump House Road, Tunkama,<br>
-          Embilipitiya 70205,<br>
-          Sri Lanka.
-        </address>
-        <div class="find-us-actions">
-          <a class="find-us-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Aji+Fruit+Farm+Farmstay%2C+Embilipitiya" target="_blank" rel="noopener">Get directions</a>
-          <a href="https://wa.me/94705065061" target="_blank" rel="noopener">WhatsApp Aji</a>
-        </div>
       </div>
-      <section class="find-us-details">
-        <h2>Getting Here</h2>
-        <ul>
-          <li>3–3.5 hours from Colombo and Bandaranaike International Airport</li>
-          <li>40–45 minutes from Udawalawe National Park</li>
-          <li>Free private parking</li>
-        </ul>
-      </section>
+      <div class="find-us-reserved" aria-hidden="true"></div>
       <div class="find-us-reserved" aria-hidden="true"></div>
       <div class="find-us-reserved" aria-hidden="true"></div>
     </div>
@@ -166,6 +173,20 @@
         <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.127.558 4.126 1.533 5.858L.057 23.776a.5.5 0 0 0 .612.612l5.918-1.476A11.94 11.94 0 0 0 12 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 21.9a9.877 9.877 0 0 1-5.031-1.378l-.36-.214-3.732.931.949-3.461-.235-.376A9.855 9.855 0 0 1 2.1 12c0-5.468 4.432-9.9 9.9-9.9s9.9 4.432 9.9 9.9-4.432 9.9-9.9 9.9z"/></svg>
         +94 70 506 5061
       </a>
+    </div>
+    <div class="find-us-info">
+      <h2>Address</h2>
+        <address>
+          147, Lake Side Avenue,<br>
+          Pump House Road, Tunkama,<br>
+          Embilipitiya 70205,<br>
+          Sri Lanka.
+        </address>
+    </div>
+    <div class="find-us-info">
+      <h2>Getting Here</h2>
+      <p>3–3.5 hours from Colombo and Bandaranaike International Airport</p>
+      <a href="https://www.google.com/maps/dir/?api=1&amp;destination=Aji+Fruit+Farm+Farmstay%2C+Embilipitiya" target="_blank" rel="noopener">Get directions</a>
     </div>
     <div class="contact-follow">
       <h2 id="follow-us">Follow Us</h2>
