@@ -356,6 +356,8 @@ p + p { margin-top: 16px; }
   color: var(--text);
   transition: color 0.2s;
 }
+.nav-mobile-reserve { display: none; }
+
 .nav-burger svg { width: 26px; height: 26px; display: block; }
 .nav.over-hero .nav-burger { color: #fff; }
 
@@ -2553,14 +2555,25 @@ footer {
     font-size: clamp(1.4rem, 6.5vw, 2rem);
   }
 
-  /* Nav: clean 2-item bar on mobile — logo left, hamburger right.
-     "AJI FRUIT FARM" is 3 words, the bar can't carry a third inline
-     element without feeling cluttered. Book Direct lives in the
-     overlay where it gets full editorial treatment instead of a
-     squeezed pill. */
+  /* The home page booking link sits between the logo and menu. */
   .nav-links { display: none; }
   .nav-wa { display: none; }
   .nav-burger { display: inline-flex; }
+
+  .nav-mobile-reserve {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 30px;
+    background: #fffaf2;
+    color: var(--bg-dark);
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: none;
+    white-space: nowrap;
+  }
 
   /* Mobile-only: sage-tinted glass so the bar reads clearly over
      photos on a phone. Desktop keeps the white-glass default. */
