@@ -811,7 +811,8 @@ a.hero-cta.hero-cta--solid:hover {
 .hero-cta:hover svg { transform: translateX(4px); }
 
 /* ANCHOR SCROLL OFFSET — compensate for fixed nav */
-section[id] { scroll-margin-top: 80px; }
+section[id],
+#stay { scroll-margin-top: 80px; }
 
 /* SPLIT SECTION */
 .split {
