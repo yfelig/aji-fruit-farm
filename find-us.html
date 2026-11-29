@@ -11,6 +11,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
+    .find-us-layout .find-us-grid {
+      grid-template-columns: minmax(0, 1fr);
+      border-block: 1px solid var(--border);
+    }
+
+    .find-us-layout :is(.find-us-map, .find-us-details) {
+      grid-area: auto;
+      padding-block: 16px;
+    }
+
+    .find-us-layout .find-us-map address {
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+
+    .find-us-layout .find-us-reserved {
+      display: none;
+    }
+
     @media (min-width: 861px) {
       .find-us-layout {
         min-height: 100vh;
@@ -25,7 +44,30 @@
       }
 
       .find-us-layout .find-us-grid {
-        column-gap: clamp(32px, 4.5vw, 64px);
+        grid-template-columns: minmax(270px, 1.55fr) repeat(3, minmax(0, 1fr));
+        align-items: stretch;
+        gap: 0;
+      }
+
+      .find-us-layout .find-us-grid > * {
+        min-width: 0;
+        padding: 22px clamp(14px, 2vw, 28px);
+      }
+
+      .find-us-layout .find-us-grid > :first-child {
+        padding-left: 0;
+      }
+
+      .find-us-layout .find-us-grid > * + * {
+        border-inline-start: 1px solid var(--border);
+      }
+
+      .find-us-layout .find-us-reserved {
+        display: block;
+      }
+
+      .find-us-layout .find-us-map iframe {
+        height: clamp(230px, 23vw, 300px);
       }
     }
   </style>
@@ -84,8 +126,15 @@
   <main class="find-us-page">
     <h1>Find Us</h1>
     <div class="find-us-grid">
-      <div class="find-us-details">
-        <h2>Aji Fruit Farm Farmstay</h2>
+      <div class="find-us-map">
+        <iframe
+          src="https://maps.google.com/maps?q=Aji+Fruit+Farm+Farmstay&t=&z=16&ie=UTF8&iwloc=&output=embed"
+          width="100%"
+          height="100%"
+          loading="lazy"
+          allowfullscreen
+          title="Aji Fruit Farm location">
+        </iframe>
         <address>
           147, Lake Side Avenue,<br>
           Pump House Road, Tunkama,<br>
@@ -96,23 +145,17 @@
           <a class="find-us-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=Aji+Fruit+Farm+Farmstay%2C+Embilipitiya" target="_blank" rel="noopener">Get directions</a>
           <a href="https://wa.me/94705065061" target="_blank" rel="noopener">WhatsApp Aji</a>
         </div>
+      </div>
+      <section class="find-us-details">
         <h2>Getting Here</h2>
         <ul>
           <li>3–3.5 hours from Colombo and Bandaranaike International Airport</li>
           <li>40–45 minutes from Udawalawe National Park</li>
           <li>Free private parking</li>
         </ul>
-      </div>
-      <div class="find-us-map">
-        <iframe
-          src="https://maps.google.com/maps?q=Aji+Fruit+Farm+Farmstay&t=&z=16&ie=UTF8&iwloc=&output=embed"
-          width="100%"
-          height="100%"
-          loading="lazy"
-          allowfullscreen
-          title="Aji Fruit Farm location">
-        </iframe>
-      </div>
+      </section>
+      <div class="find-us-reserved" aria-hidden="true"></div>
+      <div class="find-us-reserved" aria-hidden="true"></div>
     </div>
   </main>
   <section class="page-social" aria-labelledby="follow-us">
