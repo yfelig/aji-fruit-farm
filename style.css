@@ -2314,6 +2314,11 @@ cite {
 }
 
 /* FOOTER */
+#contact:target ~ footer > .footer-social:not(:has(a)) {
+  display: none;
+}
+
+
 footer {
   padding: 14px var(--side);
   display: flex;
@@ -2330,12 +2335,12 @@ footer {
 }
 .footer-small a { text-decoration: underline; }
 
-.footer-compact {
+:is(.footer-compact, #contact:target ~ footer) {
   padding-block: 7px;
   gap: 12px;
 }
 
-.footer-compact > p {
+:is(.footer-compact, #contact:target ~ footer) > p {
   margin-block: 0;
   line-height: 1.45;
 }
@@ -2782,12 +2787,12 @@ footer {
     align-self: center;
   }
 
-  .footer-compact {
+  :is(.footer-compact, #contact:target ~ footer) {
     gap: 3px;
     padding-block: 7px 9px;
   }
 
-  .footer-compact .footer-small {
+  :is(.footer-compact, #contact:target ~ footer) .footer-small {
     max-width: min(240px, calc(100% - 72px));
   }
 
