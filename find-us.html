@@ -28,26 +28,7 @@
     }
 
     .find-us-layout .find-us-grid { grid-template-columns: minmax(0, 1fr); }
-    .find-us-layout .find-us-map {
-      display: grid;
-      grid-template-rows: minmax(0, 1fr) auto;
-      grid-area: auto;
-      gap: 10px;
-    }
-
-    .find-us-layout .find-us-map-link {
-      justify-self: center;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 44px;
-      padding: 6px 14px;
-      border-radius: 8px;
-      background: #142b3b;
-      color: #fff;
-      font-size: .875rem;
-      text-align: center;
-    }
+    .find-us-layout .find-us-map { grid-area: auto; }
     .find-us-layout .find-us-reserved { display: none; }
 
     .find-us-layout .page-social h2 {
@@ -57,19 +38,29 @@
     }
 
     .find-us-layout .contact-follow p {
-      max-width: 17rem;
-      text-wrap: balance;
+      width: 100%;
+      max-width: none;
+      line-height: 1.55;
     }
 
     .find-us-layout .contact-follow .contact-social {
       display: grid;
-      grid-template-columns: repeat(4, 44px);
-      gap: clamp(4px, .55vw, 10px);
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      width: min(100%, 278px);
+      gap: clamp(4px, .7vw, 12px);
     }
 
     .find-us-layout .contact-social a {
-      width: 44px;
-      height: 44px;
+      justify-self: center;
+      width: 100%;
+      max-width: 60px;
+      height: auto;
+      aspect-ratio: 1;
+    }
+
+    .find-us-layout .contact-social svg {
+      width: 58%;
+      height: 58%;
     }
 
     .find-us-layout .find-us-info {
@@ -107,12 +98,12 @@
         display: flex;
         flex-direction: column;
         padding-inline: 3%;
-        padding-bottom: 24px;
+        padding-block: 102px 20px;
       }
 
       .find-us-layout .find-us-grid {
         flex: 1;
-        min-height: calc(clamp(230px, 23vw, 300px) + 54px);
+        min-height: clamp(284px, 27vw, 354px);
       }
 
       .find-us-layout :is(.find-us-grid, .page-social) {
@@ -140,17 +131,17 @@
 
       .find-us-layout .find-us-grid > .find-us-map {
         position: relative;
-        inset-inline-start: -1vw;
-        width: calc(100% - 1vw);
+        inset-inline-start: -1.5vw;
         padding: 0;
       }
 
       .find-us-layout .find-us-map iframe {
-        min-height: 0;
+        position: absolute;
+        inset: 0;
         height: 100%;
       }
 
-      .find-us-layout .page-social > .contact-follow { padding-inline: 5px; }
+      .find-us-layout .page-social > .contact-follow { padding-inline: 4px; }
     }
 
     @media (max-width: 860px) {
@@ -221,7 +212,6 @@
           allowfullscreen
           title="Aji Fruit Farm location">
         </iframe>
-        <a class="find-us-map-link" href="https://maps.app.goo.gl/kx9RbsDgWbEqggCF9" target="_blank" rel="noopener">Open in Google Maps</a>
       </div>
       <div class="find-us-reserved" aria-hidden="true"></div>
       <div class="find-us-reserved" aria-hidden="true"></div>
