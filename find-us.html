@@ -11,6 +11,13 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
   <style>
+    .find-us-layout .nav.at-top .nav-logo {
+      font-family: var(--font-display);
+      font-size: clamp(2.125rem, 3.5vw, 3rem);
+      line-height: 1;
+      white-space: nowrap;
+    }
+
     .find-us-layout .find-us-title {
       position: absolute;
       width: 1px;
@@ -62,7 +69,15 @@
         flex: 1;
         width: 100%;
         max-width: none;
+        display: flex;
+        flex-direction: column;
         padding-inline: 3%;
+        padding-bottom: 24px;
+      }
+
+      .find-us-layout .find-us-grid {
+        flex: 1;
+        min-height: clamp(230px, 23vw, 300px);
       }
 
       .find-us-layout :is(.find-us-grid, .page-social) {
@@ -86,9 +101,18 @@
         border-inline-start: 1px solid rgba(255, 255, 255, .22);
       }
 
-      .find-us-layout .find-us-grid > :first-child { padding-left: 0; }
       .find-us-layout .find-us-reserved { display: block; }
-      .find-us-layout .find-us-map iframe { height: clamp(230px, 23vw, 300px); }
+
+      .find-us-layout .find-us-grid > .find-us-map {
+        position: relative;
+        padding: 0;
+      }
+
+      .find-us-layout .find-us-map iframe {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+      }
     }
 
     @media (max-width: 860px) {
