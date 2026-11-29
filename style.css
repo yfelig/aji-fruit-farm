@@ -4180,7 +4180,7 @@ object-fit: contain;
 .find-us-page {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 108px var(--side) 36px;
+  padding: 108px var(--side) clamp(28px, 4vw, 56px);
 }
 
 .find-us-grid {
@@ -4231,7 +4231,7 @@ object-fit: contain;
 
 @media (max-width: 700px) {
   .find-us-page { padding-top: 86px; }
-  .find-us-grid { grid-template-columns: minmax(0, 1fr); }
+  .find-us-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .find-us-map,
   .find-us-details { grid-area: auto; }
 }
