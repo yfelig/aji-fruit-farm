@@ -21,7 +21,7 @@
   <meta name="twitter:image" content="https://aji-fruit-farm.lk/photos/hero.jpg" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🥭</text></svg>" />
        <link rel="stylesheet" href="style.css?v=128" />
-  <link rel="preload" as="image" href="photos/hero.webp" type="image/webp" fetchpriority="high" />
+  <link rel="preload" as="image" href="photos/hero-01-lakeside.webp" imagesrcset="photos/hero-01-lakeside-1280.webp 1280w, photos/hero-01-lakeside.webp 1600w" imagesizes="(max-width: 767px) 640px, 1600px" type="image/webp" fetchpriority="high" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -231,7 +231,7 @@
   <!-- NAV -->
   <header class="nav at-top over-hero">
   <a href="#" class="nav-logo">
-  <img src="photos/Aji%20Fruit%20Farm%20Vintage%20Badge.png" alt="Aji Fruit Farm Farmstay Logo">
+  <img src="photos/aji-farm-badge-256.webp" alt="Aji Fruit Farm Farmstay Logo">
 </a>
    <nav class="nav-links">
     <a href="/">Home</a>
@@ -264,9 +264,9 @@
   <!-- MOBILE FULL-SCREEN MENU -->
   <div class="nav-overlay" id="nav-overlay" aria-hidden="true" hidden>
     <div class="nav-overlay-bg" aria-hidden="true">
-      <picture><source srcset="photos/hero.webp" type="image/webp"><img src="photos/hero.jpg" alt="" /></picture>
+      <picture><source srcset="photos/hero.webp" type="image/webp"><img src="photos/hero.jpg" alt="" loading="lazy" decoding="async" /></picture>
     </div>
-   <img class="nav-overlay-brand" src="photos/Aji%20Fruit%20Farm%20Vintage%20Badge.png" alt="Aji Fruit Farm Farmstay Logo">
+   <img class="nav-overlay-brand" src="photos/aji-farm-badge-256.webp" alt="Aji Fruit Farm Farmstay Logo">
     <button type="button" class="nav-overlay-close" aria-label="Close menu">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
     </button>
@@ -289,10 +289,10 @@
   <section class="hero" id="top">
     <div class="hero-image">
      <div class="hero-slides">
-  <img src="photos/hero-01-lakeside.webp" alt="Aji Fruit Farm lakeside view">
-  <img src="photos/hero-02-sunrise.webp" alt="Sunrise at Aji Fruit Farm">
-  <img src="photos/hero-03-sky.webp" alt="Morning sky at Aji Fruit Farm">
-  <img src="photos/hero-04-kayaking.webp" alt="Kayaking at Aji Fruit Farm">
+  <img fetchpriority="high" src="photos/hero-01-lakeside.webp" srcset="photos/hero-01-lakeside-1280.webp 1280w, photos/hero-01-lakeside.webp 1600w" sizes="(max-width: 767px) 640px, 1600px" alt="Aji Fruit Farm lakeside view">
+  <img fetchpriority="low" src="photos/hero-02-sunrise.webp" alt="Sunrise at Aji Fruit Farm">
+  <img fetchpriority="low" src="photos/hero-03-sky.webp" alt="Morning sky at Aji Fruit Farm">
+  <img fetchpriority="low" src="photos/hero-04-kayaking.webp" alt="Kayaking at Aji Fruit Farm">
 </div>
     </div>
     <div class="hero-content">
