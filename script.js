@@ -535,14 +535,14 @@ document.addEventListener('keydown', (e) => {
 })();
 
 // SMART WHATSAPP BOOKING SYSTEM
-(function () {
-  const stay = document.getElementById('dp-accommodation');
-  const arrival = document.getElementById('dp-arrival');
-  const departure = document.getElementById('dp-departure');
-  const nights = document.getElementById('dp-nights');
-  const guests = document.getElementById('dp-guests');
-  const send = document.getElementById('dp-send');
-  const note = document.getElementById('dp-stay-note');
+function setupWhatsAppBooking(prefix) {
+  const stay = document.getElementById(prefix + 'accommodation');
+  const arrival = document.getElementById(prefix + 'arrival');
+  const departure = document.getElementById(prefix + 'departure');
+  const nights = document.getElementById(prefix + 'nights');
+  const guests = document.getElementById(prefix + 'guests');
+  const send = document.getElementById(prefix + 'send');
+  const note = document.getElementById(prefix + 'stay-note');
 
   if (!stay || !arrival || !departure || !nights ||
       !guests || !send || !note) return;
@@ -656,7 +656,10 @@ document.addEventListener('keydown', (e) => {
   });
 
   updateBooking();
-})();
+}
+
+setupWhatsAppBooking('dp-');
+setupWhatsAppBooking('rooms-dp-');
 
 // ─── MOBILE PAGE SWIPE ────────────────────────────────────────────
 // On phones, swipe horizontally between all four pages so the site
